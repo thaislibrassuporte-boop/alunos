@@ -1,6 +1,6 @@
 {
-  "name": "Alunos de Libras da Prof. Thaís",
-  "short_name": "Libras Thaís",
+  "name": "Aluno Libras",
+  "short_name": "Aluno Libras",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

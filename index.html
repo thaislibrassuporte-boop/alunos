@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alunos de Libras da Prof. Thaís</title>
+<title>Aluno Libras</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#2f3233">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Libras Thaís">
+<meta name="apple-mobile-web-app-title" content="Aluno Libras">
+<meta name="application-name" content="Aluno Libras">
 <style>body{margin:0;background:#fbfbf8;font:600 16px system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;color:#1f1f1f}.c{text-align:center}.e{font-size:56px;display:inline-block;animation:p 1.2s ease-in-out infinite}@keyframes p{50%{transform:scale(1.15)}}</style>
 </head>
 <body>
@@ -18,8 +19,8 @@
 <script>
 (function(){
   var URL = 'https://script.google.com/macros/s/AKfycbyqtYoo4PGzKVI1N4vygJ5SI3neJWkwGMyjVrHS-hq9mxfGg70JcNgSP80ozOJ4punV/exec?raw=1';
-  var CAB = '<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Libras Thaís">';
-  function mostra(t){ t = t.replace('<head>', '<head>' + CAB); document.open(); document.write(t); document.close(); }
+  var CAB = '<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Aluno Libras"><meta name="application-name" content="Aluno Libras">';
+  function mostra(t){ t = t.replace('<head>', '<head>' + CAB).replace(/<title>[^<]*<\/title>/, '<title>Aluno Libras</title>'); document.open(); document.write(t); document.close(); }
   fetch(URL, {cache: 'no-store'}).then(function(r){ if (!r.ok) throw new Error('x'); return r.text(); }).then(function(t){
     if (t.indexOf('<html') < 0) throw new Error('x');
     try { localStorage.setItem('app_html', t); } catch(e) {}
