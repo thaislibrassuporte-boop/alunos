@@ -22,7 +22,7 @@
 (function(){
   var URL = 'https://script.google.com/macros/s/AKfycbyqtYoo4PGzKVI1N4vygJ5SI3neJWkwGMyjVrHS-hq9mxfGg70JcNgSP80ozOJ4punV/exec?raw=1';
   var CAB = '<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><link rel="preconnect" href="https://script.google.com"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Aluno Libras"><meta name="application-name" content="Aluno Libras">';
-  var aberto = false;
+  var aberto = false, t0 = Date.now();
   function mostra(t){ aberto = true; if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', function(){ escreve(t); }); return; } escreve(t); }
   function escreve(t){ t = t.replace('<head>', '<head>' + CAB).replace(/<title>[^<]*<\/title>/, '<title>Aluno Libras</title>'); document.open(); document.write(t); document.close(); }
   var c = null; try { c = localStorage.getItem('app_html'); } catch(e) {}
@@ -31,6 +31,7 @@
     if (t.indexOf('<html') < 0) throw new Error('x');
     try { localStorage.setItem('app_html', t); } catch(e) {}
     if (!aberto) mostra(t);
+    else if (t !== c && Date.now() - t0 < 8000) mostra(t); /* versão nova: troca já nos primeiros segundos */
   }).catch(function(){
     if (aberto) return;
     if (c) mostra(c); else document.getElementById('m').textContent = 'Não consegui carregar. Verifique a internet e tente de novo.';
